@@ -80,6 +80,9 @@ func Get(cur realm, key string) string {
 `},
 	}
 	msg := NewMsgAddPackage(addr, pkgPath, files)
+	objid := gnolang.ObjectIDFromPkgPath(pkgPath)
+	fmt.Println("obj id : ", objid)
+	fmt.Println("pkg path: ", pkgPath)
 	err = env.vmk.AddPackage(ctx, msg)
 	if err != nil {
 		t.Fatalf("deploy realm: %v", err)
@@ -87,9 +90,9 @@ func Get(cur realm, key string) string {
 	env.vmk.CommitGnoTransactionStore(ctx)
 
 	type opStats struct {
-		timeNs     int64
-		getObjCnt  int64
-		setObjCnt  int64
+		timeNs      int64
+		getObjCnt   int64
+		setObjCnt   int64
 		getObjBytes int64
 		setObjBytes int64
 	}

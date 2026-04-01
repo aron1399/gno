@@ -815,6 +815,7 @@ func (rlm *Realm) saveUnsavedObjectRecursively(store Store, oo Object, visited m
 }
 
 func (rlm *Realm) saveObject(store Store, oo Object) {
+	// fmt.Println("in store save - obj id : ", oo.GetObjectID())
 	oid := oo.GetObjectID()
 	if oid.IsZero() {
 		panic("unexpected zero object id")
